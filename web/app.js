@@ -20,7 +20,18 @@ $('mic').onclick=async()=>{
     if(generation!==sourceGeneration){acquired.getTracks().forEach(t=>t.stop());return;}
     stream=acquired;micNode=ac.createMediaStreamSource(stream);micNode.connect(analyser);source='mic';selectedSource();status('麦克风正在本地分析，不录音、不上传；切回演示即可关闭。');
     stream.getAudioTracks()[0].addEventListener('ended',()=>{if(source==='mic'){$('demo').click();status('麦克风已结束，恢复演示信号。');}});
-  }catch(e){if(generation!==sourceGeneration)return;source='demo';selectedSource();status('麦克风未启用：'+(e.name==='NotAllowedError'?'授权被拒绝，已恢复演示信号。':e.message),true);}
+  }catch(e){
+    if(generation!==sourceGeneration)return;
+    stopInput();source='demo';selectedSource();
+    const reason=!navigator.mediaDevices?.getUserMedia
+      ? '浏览器不支持麦克风或当前页面不是安全上下文，请使用 HTTPS 或 localhost'
+      : e.name==='NotAllowedError'||e.name==='SecurityError'
+        ? '权限被拒绝，请在浏览器的站点设置中允许麦克风'
+        : e.name==='NotFoundError'||e.name==='DevicesNotFoundError'
+          ? '未找到麦克风，请检查输入设备'
+          : '设备不可用，请检查设备是否被其他应用占用';
+    status('麦克风未启用：'+reason+'。已恢复演示信号，也可改用本地音频文件。',true);
+  }
 };
 $('fileButton').onclick=()=>{$('audioFile').value='';$('audioFile').click();};
 $('audioFile').onchange=async()=>{
