@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>双盘叶序实验 · PHYLLO</title>
+  <link rel="stylesheet" href="compare.css" />
+  <body>
+    <header>
+      <b>✳　PHYLLO</b><a href="./index.html#studio">← 返回单盘实验</a>
+    </header>
+    <main>
+      <h1>相同的旋律，不同的叶序</h1>
+      <p>两盘共用 128 盏灯的颜色和节拍。拖动角度，观察右盘如何聚成几束光。</p>
+      <section aria-label="叶序对照">
+        <div class="discs">
+          <figure>
+            <figcaption>A　黄金角<strong>137.5078°</strong></figcaption>
+            <canvas
+              id="left"
+              width="720"
+              height="720"
+              role="img"
+              aria-label="左盘黄金角，灯点均匀散开"
+            ></canvas
+            ><span id="nearA"></span>
+          </figure>
+          <figure>
+            <figcaption>B　实验角<strong id="degrees"></strong></figcaption>
+            <canvas
+              id="right"
+              width="720"
+              height="720"
+              role="img"
+              aria-label="右盘可调角度，排列随角度变化"
+            ></canvas
+            ><span id="nearB"></span>
+          </figure>
+        </div>
+        <div class="sound">
+          <button id="play">播放</button>
+          <div class="wave">
+            <canvas
+              width="1200"
+              height="90"
+              id="wave"
+              aria-hidden="true"
+            ></canvas>
+            <input
+              type="range"
+              aria-label="旋律位置（秒）"
+              min="0"
+              max="12"
+              step=".02"
+              value="0"
+              id="seek"
+            />
+          </div>
+          <span id="time"></span>
+          <button id="reset">回到开头</button>
+        </div>
+      </section>
+      <div class="controls">
+        <label for="angle">右盘生长角</label
+        ><input
+          id="angle"
+          type="range"
+          min="130"
+          max="148"
+          step=".01"
+          value="144"
+        />
+        <div id="presets">
+          <button data-value="gold">同为黄金角</button
+          ><button data-value="137">137°</button
+          ><button data-value="144">144°</button>
+        </div>
+      </div>
+      <p id="why" role="status"></p>
+      <p id="err" role="alert"></p>
+      <details>
+        <summary>读懂间距和波形</summary>
+        <p>
+          每盏灯到圆心的距离固定。上方显示最靠近的两盏灯的中心距，按 70 mm
+          半径计算。越小越容易挤在一起，预览中的光晕大小与实际封装无关。
+        </p>
+        <p>
+          《萌芽》是浏览器合成的 12 秒短曲。每 20
+          毫秒计算一次音频均方根值（RMS），波形高度和灯光都读取这个值。按灯号同步复制左盘颜色，仅比较位置。亮度为屏幕演示，不发送硬件指令。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="compare.js"></script>
+  </body>
+</html>

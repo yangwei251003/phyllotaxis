@@ -88,3 +88,7 @@ docs/images/              原项目保存的真实界面/渲染图
 ## 验证、规划与许可
 
 本次实际执行结果见 [VALIDATION.md](VALIDATION.md)，历史检查不能自动升级为当前实板结论。更新与规划见 [CHANGELOG.md](CHANGELOG.md)。自有部分按 [MIT](LICENSE) 发布；外部依赖及厂商参考的许可边界见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 双盘对照实验
+
+从网页首页进入 `web/compare.html`。在本机合成《萌芽》，按播放时钟取 20 ms RMS，复用左盘按灯号计算的颜色。右盘仅调整几何角度。可试听、暂停、定位、回到开头，以同角作为对照组。最近间距指半径 70 mm 的理论排布中心距。页面不访问麦克风、串口或实物，不模拟灯珠封装。进入 web 运行 `npm test`。
